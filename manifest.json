@@ -1,0 +1,27 @@
+{
+  "manifest_version": 2,
+  "name": "GitHub PR Bulk Viewer",
+  "version": "1.0.0",
+  "description": "Bulk mark GitHub PR files as viewed and collapse them by path suffix.",
+  "author": "personal-tooling",
+
+  "permissions": [
+    "storage"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*/*/pull/*/files*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "github-pr-bulk-viewed@local",
+      "strict_min_version": "91.0"
+    }
+  }
+}
